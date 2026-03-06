@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado - Quiz Bíblico</title>
+    <link rel="stylesheet" href="jesus.css">
+</head>
+<body>
+
+    <header class="main-header">
+      <div class="logo"> <a href="index.html" class="next-link">QUIZ BÍBLICO</a></div>
+        <div class="user-info">Fim de Jogo!</div>
+    </header>
+
+    <main class="container">
+        <div class="quiz-card" style="text-align: center; padding: 40px;">
+            <h1 style="font-size: 2rem;">Resultado Final</h1>
+            
+            <p style="font-size: 1.5rem; color: var(--dark); margin: 10px 0;">
+                Você acertou <strong id="pontos-finais" style="color: var(--primary); font-size: 2.5rem;">0</strong> de 7 perguntas!
+            </p>
+
+            <div style="margin: 20px 0;">
+                <div id="medalha" style="font-size: 5rem; margin-bottom: 10px;"></div>
+                <h2 id="mensagem" style="color: var(--dark);"></h2>
+            </div>
+            
+            <button onclick="jogarNovamente()" class="opt-btn" style="text-align: center; background: var(--primary); color: white; border: none; font-weight: bold; margin-top: 20px;">
+                Tentar Novamente
+            </button>
+        </div>
+    </main>
+
+    <script>
+        let pontos = parseInt(localStorage.getItem("pontuacao")) || 0;
+        document.getElementById("pontos-finais").innerText = pontos;
+
+        let medalhaEmoji = "";
+        let mensagem = "";
+
+        if (pontos === 7) {
+            medalhaEmoji = "🥇";
+            mensagem = "Perfeito! Você ganhou a Medalha de Ouro!";
+        } else if (pontos >= 5) {
+            medalhaEmoji = "🥈";
+            mensagem = "Muito bem! Você ganhou a Medalha de Prata!";
+        } else if (pontos >= 3) {
+            medalhaEmoji = "🥉";
+            mensagem = "Bom esforço! Você ganhou a Medalha de Bronze!";
+        } else {
+            medalhaEmoji = "📖";
+            mensagem = "Continue lendo a Bíblia e tente novamente!";
+        }
+
+        document.getElementById("medalha").innerText = medalhaEmoji;
+        document.getElementById("mensagem").innerText = mensagem;
+
+        function jogarNovamente() {
+            localStorage.setItem("pontuacao", 0);
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

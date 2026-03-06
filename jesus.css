@@ -1,0 +1,129 @@
+:root {
+    --primary: #cba153; 
+    --secondary: #8b5a2b; 
+    --dark: #3e2723; 
+    --light: #fdfbf7; 
+    --correct: #2e8b57; 
+    --wrong: #b22222;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.main-header {
+    background-color: rgba(62, 39, 35, 0.95); 
+    color: var(--primary);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    border-bottom: 3px solid var(--primary);
+}
+.logo a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.user-info {
+    color: #fff;
+    font-weight: bold;
+}
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.quiz-card {
+    background: rgba(253, 251, 247, 0.95); 
+    width: 100%;
+    max-width: 600px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border: 2px solid var(--primary);
+}
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #e0d8c8;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+.progress-fill {
+    height: 100%;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+.q-number { 
+    color: var(--secondary); 
+    font-weight: bold; 
+    font-size: 1rem; 
+    text-transform: uppercase;
+}
+h1 { 
+    font-size: 1.5rem; 
+    color: var(--dark); 
+    margin: 15px 0 25px 0; 
+    line-height: 1.4;
+}
+.jesus-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid var(--primary);
+}
+.options { display: grid; gap: 12px; }
+
+.opt-btn {
+    padding: 15px;
+    border: 2px solid #e0d8c8;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--dark);
+    transition: all 0.3s ease;
+    text-align: left;
+    outline: none;
+}
+.opt-btn:hover {
+    border-color: var(--primary);
+    background: #fffcf5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(203, 161, 83, 0.2);
+}
+.opt-btn.correct:focus {
+    background-color: var(--correct) !important;
+    color: white !important;
+    border-color: var(--correct) !important;
+}
+.opt-btn.wrong:focus {
+    background-color: var(--wrong) !important;
+    color: white !important;
+    border-color: var(--wrong) !important;
+}
+.main-footer {
+    background-color: rgba(62, 39, 35, 0.95);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+}

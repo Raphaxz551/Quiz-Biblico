@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bíblico - </title>
+    <link rel="stylesheet" href="jesus.css">
+</head>
+<body>
+   <script>
+    function funcao(num){
+        let pontos = parseInt(localStorage.getItem("pontuacao")) || 0;
+        if (num == 2){
+            alert("Resposta certa!");
+            pontos += 1;
+        } else {
+            alert("Resposta errada");
+        }
+        localStorage.setItem("pontuacao", pontos);
+        window.location.href = "pergunta7.html";
+    }
+    let tempo = 20;
+let intervalo = setInterval(function() {
+    document.getElementById('timer').innerText = "Tempo restante: " + tempo + "s";
+    tempo--;
+
+    if (tempo < 0) {
+        clearInterval(intervalo);
+        alert("Tempo esgotado!");
+        localStorage.setItem("resposta1", "tempo esgotado");
+        window.location.href = "pergunta7.html";
+    }
+}, 1000);
+</script>
+
+    <header class="main-header">
+      <div class="logo"> <a href="index.html" class="next-link">QUIZ BÍBLICO </a></div>
+        <div class="user-info">Boa sorte!!!</div>
+    </header>
+
+    <main class="container">
+        <div class="quiz-card">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%;"></div>
+            </div>
+
+            <section class="question-section">
+                <span class="q-number">Questão 06 de 07</span>
+                <h1>O profeta Jonas tentou fugir da ordem de Deus para pregar em qual cidade?</h1>
+
+                <div class="options">
+                    <div class="timer" id="timer">Tempo restante: 20s</div>
+                    <button onclick="funcao(1)" class="opt-btn wrong">Jerusalém</button>
+                    <button onclick="funcao(2)" class="opt-btn correct">Nínive</button>
+                    <button onclick="funcao(3)" class="opt-btn wrong">Egito</button>
+                    <button onclick="funcao(4)" class="opt-btn wrong">Babilônia</button>
+                </div>
+            </section>
+
+           
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Quiz Cristão - Todos os direitos reservados</p>
+        <div class="social-icons">🌐 jesus.quiz.com</div>
+    </footer>
+
+</body>
+</html>
